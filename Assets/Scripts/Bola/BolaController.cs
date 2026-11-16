@@ -44,17 +44,21 @@ public class BolaController : MonoBehaviour
     }
 
 
-    //private void OnCollisionEnter2D(Collision2D collision)
-    //{
-    //    if (collision.gameObject.CompareTag("Pala"))
-    //    {
-    //        float posicionXBola = this.transform.position.x;
-    //        float posicionXPala = this.transform.position.x;
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Pala"))
+        {
+            float posicionXBola = this.transform.position.x;
+            float posicionXPala = collision.gameObject.transform.position.x;
 
-    //        float xRelativa = posicionXBola - posicionXPala; ;
+            float xRelativa = posicionXBola - posicionXPala;
+            float xDireccion = xRelativa / (collision.collider.bounds.size.x / 2);
 
-    //        Vector2 nuevaDireccion = new Vector2(xRelativa, 1f).normalized;
-    //        this._rigidbody2D.linearVelocity = nuevaDireccion * this._velocidad;
-    //    }
-    //}
+            float xDireccionNormalizada = Mathf.Clamp(xDireccion, -0.8f, 0.8f);
+
+            Vector2 nuevaDireccion = new Vector2(xDireccionNormalizada, 1f).normalized;
+            
+            this._rigidbody2D.linearVelocity = nuevaDireccion * this._velocidad;
+        }
+    }
 }

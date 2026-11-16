@@ -29,7 +29,7 @@ public class BloqueController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Bola"))
         {
-            
+            Core.SumarPuntos(10);
             this._numeroDeGolpesRestantes--;
             this.ColorBloqueSegunVida();
 
@@ -37,6 +37,7 @@ public class BloqueController : MonoBehaviour
             {
                 Destroy(this.gameObject);
                 this.ContarBloquesRestantes();
+                Core.SumarPuntos(100);
             }
         }
     }
