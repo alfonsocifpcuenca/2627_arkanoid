@@ -5,6 +5,8 @@ TagManager:
   serializedVersion: 3
   tags:
   - Bola
+  - Pala
+  - Bloque
   layers:
   - Default
   - TransparentFX
