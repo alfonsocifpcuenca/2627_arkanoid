@@ -72,10 +72,3 @@ public class Core
         _puntos = 0;
     }
 }
-
-public enum TipoDificultad
-{
-    Facil,
-    Normal,
-    Dificil
-}
