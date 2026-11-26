@@ -1,14 +1,14 @@
 ﻿using UnityEngine;
 
-    public class ColorHelper
-    {
+public class ColorHelper
+{
     public static readonly Color[] ColoresBloque = new Color[]
-        {
-        new Color(0.98f, 0.70f, 0.75f), // 1 golpe:  Rosa pastel (#FA70BF)
-        new Color(1.00f, 0.80f, 0.68f), // 2 golpes: Melocotón pastel (#FFCCAD)
-        new Color(0.99f, 0.94f, 0.67f), // 3 golpes: Mantequilla / Amarillo suave (#FDF0AB)
-        new Color(0.68f, 0.93f, 0.78f), // 4 golpes: Menta pastel (#ADEDC7)
-        new Color(0.67f, 0.84f, 0.98f), // 5 golpes: Azul cielo pastel (#ABD6FA)
-        new Color(0.82f, 0.73f, 0.95f)  // 6 golpes: Lavanda / Lila pastel (#D1BAF2)
-        };
+    {
+        new Color32(255,  61, 127, 255), // 1 golpe:  Rosa intenso    (#FF3D7F)
+        new Color32(255, 140,  26, 255), // 2 golpes: Naranja         (#FF8C1A)
+        new Color32(255, 212,   0, 255), // 3 golpes: Amarillo        (#FFD400)
+        new Color32( 34, 204,  85, 255), // 4 golpes: Verde           (#22CC55)
+        new Color32( 30, 123, 255, 255), // 5 golpes: Azul eléctrico  (#1E7BFF)
+        new Color32(138,  43, 226, 255)  // 6 golpes: Violeta         (#8A2BE2)
+    };
 }
