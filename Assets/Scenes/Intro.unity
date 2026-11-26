@@ -953,7 +953,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4d971a649a12ac41b7553f27ee9b609, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _nombreEscenaACargar: Nivel_1
+  _nombreEscenaACargar: Play
   _teclaAPulsar: 2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

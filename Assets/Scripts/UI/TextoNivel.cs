@@ -11,7 +11,7 @@ public class TextoNivel : MonoBehaviour
         this._textMeshProUGUI = GetComponent<TextMeshProUGUI>();
     }
 
-    void Start()
+    void Update()
     {
         // Cambiar el texto desde el código
         this._textMeshProUGUI.text = $"Nivel: {Core.Nivel}";

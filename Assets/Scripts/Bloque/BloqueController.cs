@@ -1,18 +1,12 @@
-using System;
-using System.Linq;
-using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class BloqueController : MonoBehaviour
 {
     public static int NumeroBloquesRestantes;
 
-
-    [SerializeField]
     private int _numeroDeGolpesRestantes;
-
     private SpriteRenderer _spriteRenderer;
-
 
     private void Awake()
     {
@@ -46,15 +40,22 @@ public class BloqueController : MonoBehaviour
     {
         BloqueController.NumeroBloquesRestantes--;
 
-        Debug.Log($"Bloques restantes: {BloqueController.NumeroBloquesRestantes}");
-
         if (BloqueController.NumeroBloquesRestantes <= 0)
-            Debug.Log("Has superado el nivel");
+        {
+            Core.EstablecerNivel(Core.Nivel + 1);
+            BloqueContainer bloqueContainerGameObject = GameObject.FindAnyObjectByType<BloqueContainer>();
+            bloqueContainerGameObject.MontarNivel();
+        }  
     }
 
     private void ColorBloqueSegunVida()
     {
         Color nuevoColor = ColorHelper.ColoresBloque[this._numeroDeGolpesRestantes];
         this._spriteRenderer.color = nuevoColor;
+    }
+
+    public void EstablecerGolpesRestantes(int numeroDeGolpes)
+    {
+        this._numeroDeGolpesRestantes = numeroDeGolpes;
     }
 }

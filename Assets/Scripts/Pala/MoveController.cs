@@ -7,7 +7,6 @@ public class MoveController : MonoBehaviour
     private float _velocidad;
     private float _limite;
 
-    [SerializeField]
     private GameObject _paredDerecha;
 
     private SpriteRenderer _spriteRenderer;
@@ -15,12 +14,9 @@ public class MoveController : MonoBehaviour
     private void Awake()
     {
         this._spriteRenderer = GetComponent<SpriteRenderer>();
-    }
 
-    public void RecalcularLimites()
-    {
-        SpriteRenderer spriteRenderer = this._paredDerecha.GetComponent<SpriteRenderer>();
-        this._limite = spriteRenderer.bounds.min.x - (this._spriteRenderer.bounds.size.x / 2);
+        // Buscamos la paredDerecha
+        this._paredDerecha = this.GetParedDerecha();
     }
 
     void Start()
@@ -52,5 +48,16 @@ public class MoveController : MonoBehaviour
 
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
             this.RecalcularLimites();
+    }
+
+    private GameObject GetParedDerecha()
+    {
+        return GameObject.FindGameObjectWithTag("ParedDerecha");
+    }
+
+    public void RecalcularLimites()
+    {
+        SpriteRenderer spriteRenderer = this._paredDerecha.GetComponent<SpriteRenderer>();
+        this._limite = spriteRenderer.bounds.min.x - (this._spriteRenderer.bounds.size.x / 2);
     }
 }

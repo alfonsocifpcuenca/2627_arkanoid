@@ -3,10 +3,8 @@ using UnityEngine.InputSystem;
 
 public class BolaController : MonoBehaviour
 {
-    [SerializeField]
     private float _velocidad;
 
-    [SerializeField]
     private GameObject _goPala;
 
     [SerializeField]
@@ -19,6 +17,29 @@ public class BolaController : MonoBehaviour
     private void Awake()
     {
         this._rigidbody2D = GetComponent<Rigidbody2D>();
+
+        this._goPala = this.GetPala();
+    }
+
+    private void Start()
+    {
+        switch(Core.DificultadJuego)
+        {
+            case TipoDificultad.Normal:
+                this._velocidad = 8;
+                break;
+            case TipoDificultad.Facil:
+                this._velocidad = 4;
+                break;
+            case TipoDificultad.Dificil:
+                this._velocidad = 12;
+                break;
+        }    
+    }
+
+    private GameObject GetPala()
+    {
+        return GameObject.FindGameObjectWithTag("Pala");
     }
 
     private void Update()
@@ -58,6 +79,24 @@ public class BolaController : MonoBehaviour
 
             Vector2 nuevaDireccion = new Vector2(xDireccionNormalizada, 1f).normalized;
             
+            this._rigidbody2D.linearVelocity = nuevaDireccion * this._velocidad;
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Pala"))
+        {
+            float posicionXBola = this.transform.position.x;
+            float posicionXPala = collision.gameObject.transform.position.x;
+
+            float xRelativa = posicionXBola - posicionXPala;
+            float xDireccion = xRelativa / (collision.bounds.size.x / 2);
+
+            float xDireccionNormalizada = Mathf.Clamp(xDireccion, -0.8f, 0.8f);
+
+            Vector2 nuevaDireccion = new Vector2(xDireccionNormalizada, 1f).normalized;
+
             this._rigidbody2D.linearVelocity = nuevaDireccion * this._velocidad;
         }
     }

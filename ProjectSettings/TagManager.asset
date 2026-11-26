@@ -7,6 +7,7 @@ TagManager:
   - Bola
   - Pala
   - Bloque
+  - ParedDerecha
   layers:
   - Default
   - TransparentFX
