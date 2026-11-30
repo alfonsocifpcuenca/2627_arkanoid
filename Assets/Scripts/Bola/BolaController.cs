@@ -54,6 +54,17 @@ public class BolaController : MonoBehaviour
             // lanzamos la bola
             this._rigidbody2D.linearVelocity = new Vector2(1, 1).normalized * this._velocidad;
         }
+
+        if (this._rigidbody2D.linearVelocityY == 0 && this._estaLanzada)
+        {
+            this._rigidbody2D.linearVelocity = new Vector2(this._rigidbody2D.linearVelocityX, this._rigidbody2D.linearVelocityX).normalized * this._velocidad;
+        }
+
+
+        if (Keyboard.current.digit1Key.wasPressedThisFrame && this._estaLanzada)
+        {
+            this._rigidbody2D.linearVelocity = new Vector2(3, 0).normalized * this._velocidad;
+        }
     }
 
     public void ResetBola()
