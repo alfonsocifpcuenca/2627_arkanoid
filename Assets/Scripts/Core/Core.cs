@@ -22,7 +22,7 @@ public class Core
     #endregion
 
     #region Nivel
-    private static int _nivel = 8;
+    private static int _nivel = 1;
     public static int Nivel => _nivel;
 
     /// <summary>

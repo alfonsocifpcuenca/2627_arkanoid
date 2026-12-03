@@ -1,12 +1,17 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class BloqueController : MonoBehaviour
 {
     public static int NumeroBloquesRestantes;
-
     private int _numeroDeGolpesRestantes;
     private SpriteRenderer _spriteRenderer;
+
+    private GameObject _powerUp;
 
     private void Awake()
     {
@@ -29,6 +34,12 @@ public class BloqueController : MonoBehaviour
 
             if (this._numeroDeGolpesRestantes <= 0)
             {
+                if (this._powerUp != null)
+                {
+                    var powerUp = Instantiate(this._powerUp, transform.position, Quaternion.identity);
+                    powerUp.transform.parent = null;
+                }
+
                 Destroy(this.gameObject);
                 this.ContarBloquesRestantes();
                 Core.SumarPuntos(100);
@@ -42,6 +53,10 @@ public class BloqueController : MonoBehaviour
 
         if (BloqueController.NumeroBloquesRestantes <= 0)
         {
+            List<PowerUpController> powerUps = GameObject.FindObjectsByType<PowerUpController>(FindObjectsSortMode.None).ToList();
+            powerUps.ForEach(x => Destroy(x.gameObject)); ;
+
+
             Core.EstablecerNivel(Core.Nivel + 1);
             BloqueContainer bloqueContainerGameObject = GameObject.FindAnyObjectByType<BloqueContainer>();
             bloqueContainerGameObject.MontarNivel();
@@ -57,5 +72,10 @@ public class BloqueController : MonoBehaviour
     public void EstablecerGolpesRestantes(int numeroDeGolpes)
     {
         this._numeroDeGolpesRestantes = numeroDeGolpes;
+    }
+
+    public void AnadirPowerUp(GameObject firstOrDefault)
+    {
+        this._powerUp = firstOrDefault;
     }
 }

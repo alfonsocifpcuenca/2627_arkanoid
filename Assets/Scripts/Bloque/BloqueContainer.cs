@@ -8,8 +8,12 @@ public class BloqueContainer : MonoBehaviour
 {
     [SerializeField]
     private TextAsset _textAsset;
+    
     [SerializeField]
     private GameObject _bloqueBase;
+    
+    [SerializeField]
+    private List<GameObject> _posiblesPowerUp = new List<GameObject>();
 
     private List<NivelData> _niveles;
 
@@ -47,6 +51,10 @@ public class BloqueContainer : MonoBehaviour
 
                         BloqueController bloqueController = nuevoBloque.GetComponent<BloqueController>();
                         bloqueController.EstablecerGolpesRestantes(valorBloque);
+
+                        // Establecer el powerUp
+                        bloqueController.AnadirPowerUp(this._posiblesPowerUp.LastOrDefault());
+
                     }
                 }
             }

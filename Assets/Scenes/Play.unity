@@ -571,6 +571,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _textAsset: {fileID: 4900000, guid: e41872c48422d48488188259f642444f, type: 3}
   _bloqueBase: {fileID: 8999517855795745606, guid: 05a2a4dbbf457cc4fbeb544a48b0b768, type: 3}
+  _posiblesPowerUp:
+  - {fileID: 1887120286641949519, guid: 9c827247ded211a4b9727223c1c5e822, type: 3}
+  - {fileID: 5689557051232241094, guid: 108379481ce96eb47a317f8d55646f70, type: 3}
 --- !u!4 &2060263231
 Transform:
   m_ObjectHideFlags: 0

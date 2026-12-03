@@ -7,9 +7,14 @@ public class ZonaMuerteController : MonoBehaviour
     {
         if (collision.gameObject.tag == "Bola")
         {
+            MoveController moveController = GameObject.FindAnyObjectByType<MoveController>();
+            moveController.ResetPala();
+
             // Tenemos que volver a poner su "estaLanzada" a false
             BolaController bolaController = collision.gameObject.GetComponent<BolaController>();
             bolaController?.ResetBola();
+
+
 
             Core.RestarVida();
         }

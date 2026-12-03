@@ -8,6 +8,7 @@ TagManager:
   - Pala
   - Bloque
   - ParedDerecha
+  - PowerUp
   layers:
   - Default
   - TransparentFX

@@ -1,3 +1,5 @@
+using System;
+using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -59,5 +61,26 @@ public class MoveController : MonoBehaviour
     {
         SpriteRenderer spriteRenderer = this._paredDerecha.GetComponent<SpriteRenderer>();
         this._limite = spriteRenderer.bounds.min.x - (this._spriteRenderer.bounds.size.x / 2);
+    }
+
+    public void OnTriggerEnter2D(Collider2D collision)
+    {
+        // Comprobamos si ha chocado un PU
+        if (collision.gameObject.CompareTag("PowerUp"))
+        {
+            PowerUpController powerUpController = collision.gameObject.GetComponent<PowerUpController>();
+            powerUpController.Aplicar(this.gameObject);
+            Destroy(collision.gameObject);
+        }
+    }
+
+    public void IncrementarTamano()
+    {
+        this.transform.localScale = new Vector3(3, 0.25f, 1);
+    }
+
+    public void ResetPala()
+    {
+        this.transform.localScale = new Vector3(2, 0.25f, 1);
     }
 }
