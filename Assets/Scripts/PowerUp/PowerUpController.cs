@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PowerUpController : MonoBehaviour
+public abstract class PowerUpController : MonoBehaviour
 {
     private Rigidbody2D _rigidbody2D;
 
@@ -13,6 +13,8 @@ public class PowerUpController : MonoBehaviour
     {
         this._rigidbody2D.linearVelocityY = -2f;
     }
+
+    public abstract float Probabilidad { get; }
 
     public virtual void Aplicar(GameObject pala)
     {
