@@ -14,7 +14,7 @@ public class TextoNivel : MonoBehaviour
     void Update()
     {
         // Cambiar el texto desde el código
-        this._textMeshProUGUI.text = $"Nivel: {Core.Nivel}";
+        this._textMeshProUGUI.text = $"Nivel: {CoreSingleton.Instance.Nivel}";
     }
 
 }

@@ -23,7 +23,7 @@ public class BolaController : MonoBehaviour
 
     private void Start()
     {
-        switch(Core.DificultadJuego)
+        switch(CoreSingleton.Instance.DificultadJuego)
         {
             case TipoDificultad.Normal:
                 this._velocidad = 8;

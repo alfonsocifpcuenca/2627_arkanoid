@@ -43,7 +43,7 @@ public class BloqueContainer : MonoBehaviour
         BolaController bolaController = GameObject.FindAnyObjectByType<BolaController>();
         bolaController?.ResetBola();
 
-        NivelData nivelACargar = this._niveles.Where(x => x.level == Core.Nivel).FirstOrDefault();
+        NivelData nivelACargar = this._niveles.Where(x => x.level == CoreSingleton.Instance.Nivel).FirstOrDefault();
 
         if (nivelACargar == null)
         {

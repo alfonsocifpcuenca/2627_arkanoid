@@ -8,11 +8,17 @@ public class TextoVidas : MonoBehaviour
     private void Awake()
     {
         this._textMeshProUGUI = GetComponent<TextMeshProUGUI>();
+        
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Start()
     {
-        this._textMeshProUGUI.text = $"Vidas: {Core.Vidas}";
+        CoreSingleton.Instance.OnVidasCambiadas.AddListener(ActualizaTexto);
+        this.ActualizaTexto();
+    }
+
+    private void ActualizaTexto()
+    {
+        this._textMeshProUGUI.text = $"Vidas: {CoreSingleton.Instance.Vidas}";
     }
 }

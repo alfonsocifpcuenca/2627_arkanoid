@@ -14,9 +14,8 @@ public class ZonaMuerteController : MonoBehaviour
             BolaController bolaController = collision.gameObject.GetComponent<BolaController>();
             bolaController?.ResetBola();
 
-
-
-            Core.RestarVida();
+            CoreSingleton.Instance.RestarVida();
+            
         }
     }
 }

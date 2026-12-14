@@ -4,6 +4,6 @@ public class Inicializador_Intro : MonoBehaviour
 {
     private void Awake()
     {
-        Core.StartGame();
+        CoreSingleton.Instance.StartGame();     
     }
 }

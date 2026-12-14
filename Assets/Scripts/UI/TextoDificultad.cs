@@ -29,23 +29,23 @@ public class TextoDificultad : MonoBehaviour
 
     private void ActualizarTexto()
     {
-        this._TextMeshProUGUI.text = $"Dificultad: {Core.DificultadJuego}";
+        this._TextMeshProUGUI.text = $"Dificultad: {CoreSingleton.Instance.DificultadJuego}";
     }
 
     private void CambiarDificultad()
     {
-        switch (Core.DificultadJuego)
+        switch (CoreSingleton.Instance.DificultadJuego)
         {
             case TipoDificultad.Facil:
-                Core.EstablecerDificultad(TipoDificultad.Normal);
+                CoreSingleton.Instance.EstablecerDificultad(TipoDificultad.Normal);
                 break;
 
             case TipoDificultad.Normal:
-                Core.EstablecerDificultad(TipoDificultad.Dificil);
+                CoreSingleton.Instance.EstablecerDificultad(TipoDificultad.Dificil);
                 break;
 
             case TipoDificultad.Dificil:
-                Core.EstablecerDificultad(TipoDificultad.Facil);
+                CoreSingleton.Instance.EstablecerDificultad(TipoDificultad.Facil);
                 break;
 
         }

@@ -13,6 +13,6 @@ public class TextoPuntos : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        this._textMeshProUGUI.text = $"{Core.Puntos} puntos";
+        this._textMeshProUGUI.text = $"{CoreSingleton.Instance.Puntos} puntos";
     }
 }

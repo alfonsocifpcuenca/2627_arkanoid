@@ -6,6 +6,6 @@ public class PowerUpLiveUpController : PowerUpController
 
     public override void Aplicar(GameObject pala)
     {
-        Core.SumarVida();
+        CoreSingleton.Instance.SumarVida();     
     }
 }

@@ -28,7 +28,7 @@ public class BloqueController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Bola"))
         {
-            Core.SumarPuntos(10);
+            CoreSingleton.Instance.SumarPuntos(10);
             this._numeroDeGolpesRestantes--;
             this.ColorBloqueSegunVida();
 
@@ -42,7 +42,7 @@ public class BloqueController : MonoBehaviour
 
                 Destroy(this.gameObject);
                 this.ContarBloquesRestantes();
-                Core.SumarPuntos(100);
+                CoreSingleton.Instance.SumarPuntos(100);
             }
         }
     }
@@ -57,7 +57,7 @@ public class BloqueController : MonoBehaviour
             powerUps.ForEach(x => Destroy(x.gameObject)); ;
 
 
-            Core.EstablecerNivel(Core.Nivel + 1);
+            CoreSingleton.Instance.EstablecerNivel(CoreSingleton.Instance.Nivel + 1);
             BloqueContainer bloqueContainerGameObject = GameObject.FindAnyObjectByType<BloqueContainer>();
             bloqueContainerGameObject.MontarNivel();
         }  
