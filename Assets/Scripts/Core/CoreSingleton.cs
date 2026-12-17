@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
@@ -112,6 +111,7 @@ public class CoreSingleton : MonoBehaviour
     public void EstablecerNivel(int nuevoNivel)
     {
         this._nivel = nuevoNivel;
+        this.OnNivelCompletado?.Invoke();
     }
     #endregion
 
@@ -124,6 +124,7 @@ public class CoreSingleton : MonoBehaviour
     {
         // "+=" es lo mismo que: _puntos = _puntos + puntosASumar;
         this._puntos += puntosASumar;
+        this.OnPuntosCambiados?.Invoke();
     }
     #endregion
 
@@ -145,6 +146,9 @@ public class CoreSingleton : MonoBehaviour
     //   - Cuando algo cambia, avisamos a todos: OnVidasCambiadas.Invoke();
     // Ventaja: el Core no necesita saber quién está escuchando (un texto, un sonido...).
     public UnityEvent OnVidasCambiadas = new UnityEvent();
+    public UnityEvent OnPuntosCambiados = new UnityEvent();
+
+    public UnityEvent OnNivelCompletado = new UnityEvent();
 
     // Prepara una partida nueva. Se llama desde Inicializador_Intro al entrar en la escena Intro.
     // Las vidas dependen de la dificultad elegida en la escena Opciones.

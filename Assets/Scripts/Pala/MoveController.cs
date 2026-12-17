@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -38,6 +39,8 @@ public class MoveController : MonoBehaviour
     // volver a ella cuando se pierde el power-up de tamaño. Así no escribimos números
     // "mágicos" como (2, 0.25, 1): si alguien cambia el prefab, el código sigue funcionando.
     private Vector3 _escalaOriginal;
+
+    private Coroutine _sizeCoroutine;
 
     private void Awake()
     {
@@ -130,9 +133,28 @@ public class MoveController : MonoBehaviour
     // La llama el power-up de tamaño (PowerUpSizeUpController).
     public void IncrementarTamano()
     {
-        // La pala pasa a medir 1,5 veces su ancho original (la altura no cambia).
-        this.CambiarEscala(new Vector3(this._escalaOriginal.x * 1.5f, this._escalaOriginal.y, this._escalaOriginal.z));
+        // Si la corrutina está lanzada la paramos y la lanzamos nuevamente. De este modo nos aseguramos
+        // que si cogemos dos PowerUps de aumentar tamaño el tiempo de duración será el doble, o dicho de otro modo
+        // son N segundos desde que cogemos el último PowerUp de este tipo
+        if (this._sizeCoroutine != null)
+            StopCoroutine(this._sizeCoroutine);
+
+        // La pala pasa a medir 1,3 veces su ancho original (la altura no cambia).
+        this._sizeCoroutine = StartCoroutine(IncrementarTamanoCoroutine());
     }
+
+    // Corrutina
+    private IEnumerator IncrementarTamanoCoroutine() {
+        // Cambiamos la escala de la pala
+        this.CambiarEscala(new Vector3(this._escalaOriginal.x * 1.3f, this._escalaOriginal.y, this._escalaOriginal.z));
+
+        // Devolvemos el control a Unity con la condición de volver a este punto en 5 segundos
+        yield return new WaitForSeconds(5);
+
+        // Cambiamos la escala una vez vuelve la ejecución a este punto (tras 5 segundos)
+        this.CambiarEscala(this._escalaOriginal);
+    }
+
 
     // La llama la zona de muerte al perder una vida: la pala vuelve a su tamaño normal.
     public void ResetPala()

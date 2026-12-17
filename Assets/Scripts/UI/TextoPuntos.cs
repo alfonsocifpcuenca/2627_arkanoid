@@ -23,8 +23,20 @@ public class TextoPuntos : MonoBehaviour
         this._textMeshProUGUI = GetComponent<TextMeshProUGUI>();
     }
 
-    // Update se ejecuta una vez por cada frame.
-    void Update()
+    private void OnEnable()
+    {
+        CoreSingleton.Instance.OnPuntosCambiados.AddListener(ActualizaTexto);
+        this.ActualizaTexto();
+
+    }
+
+    private void OnDisable()
+    {
+        if (CoreSingleton.Existe)
+            CoreSingleton.Instance.OnPuntosCambiados.RemoveListener(ActualizaTexto);
+    }
+
+    private void ActualizaTexto()
     {
         // $"..." es una cadena interpolada: lo que va entre { } se sustituye por su valor.
         this._textMeshProUGUI.text = $"{CoreSingleton.Instance.Puntos} puntos";

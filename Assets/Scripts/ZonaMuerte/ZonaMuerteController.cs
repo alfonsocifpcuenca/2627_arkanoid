@@ -34,19 +34,30 @@ public class ZonaMuerteController : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Bola"))
         {
-            // 1. La pala vuelve a su tamaño normal (se pierde el power-up de tamaño).
-            //    FindAnyObjectByType busca en la escena un objeto que tenga ese componente.
-            MoveController moveController = GameObject.FindAnyObjectByType<MoveController>();
-            moveController.ResetPala();
+            BolaController.NumeroBolas--;
 
-            // 2. La bola vuelve a pegarse a la pala, parada y lista para lanzarse otra vez.
-            //    Aquí no hace falta buscarla: es el objeto que acaba de entrar.
-            BolaController bolaController = collision.gameObject.GetComponent<BolaController>();
-            bolaController?.ResetBola();
+            if (BolaController.NumeroBolas == 0)
+            {
+                BolaController.NumeroBolas++;
+                // 1. La pala vuelve a su tamaño normal (se pierde el power-up de tamaño).
+                //    FindAnyObjectByType busca en la escena un objeto que tenga ese componente.
+                MoveController moveController = GameObject.FindAnyObjectByType<MoveController>();
+                moveController.ResetPala();
 
-            // 3. Restamos una vida. El Core avisará al marcador y, si no quedan vidas,
-            //    cargará la escena Lose.
-            CoreSingleton.Instance.RestarVida();
+                // 2. La bola vuelve a pegarse a la pala, parada y lista para lanzarse otra vez.
+                //    Aquí no hace falta buscarla: es el objeto que acaba de entrar.
+                BolaController bolaController = collision.gameObject.GetComponent<BolaController>();
+                bolaController?.ResetBola();
+
+                // 3. Restamos una vida. El Core avisará al marcador y, si no quedan vidas,
+                //    cargará la escena Lose.
+                CoreSingleton.Instance.RestarVida();
+
+            } 
+            else
+            {
+                Destroy(collision.gameObject);
+            }
         }
     }
 }

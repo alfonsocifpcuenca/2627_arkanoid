@@ -23,6 +23,9 @@ using UnityEngine.InputSystem;
 // =====================================================================================
 public class BolaController : MonoBehaviour
 {
+
+    public static int NumeroBolas = 0;
+
     // Velocidad de la bola en unidades por segundo. No es [SerializeField] porque no la
     // elegimos en el Inspector: la calculamos en Start() según la dificultad.
     private float _velocidad;
@@ -49,7 +52,7 @@ public class BolaController : MonoBehaviour
     Rigidbody2D _rigidbody2D;
 
     // ¿Se ha lanzado ya la bola? false = sigue pegada a la pala esperando el Espacio.
-    private bool _estaLanzada = false;
+    public bool EstaLanzada = false;
 
 
     // ----------------------------------------------------------------------------------
@@ -67,6 +70,7 @@ public class BolaController : MonoBehaviour
         this._rigidbody2D = GetComponent<Rigidbody2D>();
 
         this._goPala = this.GetPala();
+        BolaController.NumeroBolas++;
     }
 
     private void Start()
@@ -109,9 +113,9 @@ public class BolaController : MonoBehaviour
         //   isPressed           → true en TODOS los frames mientras se mantiene pulsada.
         // Aquí queremos lanzar una sola vez, así que usamos wasPressedThisFrame.
         // "!" significa NO: "!this._estaLanzada" = "si todavía no está lanzada".
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && !this._estaLanzada)
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && !this.EstaLanzada)
         {
-            this._estaLanzada = true;
+            this.EstaLanzada = true;
 
             // La dejamos "huérfana": deja de ser hija de la pala y ya no se mueve con ella.
             this.transform.parent = null;
@@ -129,7 +133,7 @@ public class BolaController : MonoBehaviour
         // desaparece, así que el jugador nunca podrá usar este truco.
         // TRUCO DE PRUEBAS: con la tecla 1 la bola sale en horizontal, para comprobar
         // que CorregirDireccion() funciona.
-        if (Keyboard.current.digit1Key.wasPressedThisFrame && this._estaLanzada)
+        if (Keyboard.current.digit1Key.wasPressedThisFrame && this.EstaLanzada)
         {
             this._rigidbody2D.linearVelocity = new Vector2(3, 0).normalized * this._velocidad;
         }
@@ -140,7 +144,7 @@ public class BolaController : MonoBehaviour
     // porque es el ritmo al que Unity calcula la física.
     private void FixedUpdate()
     {
-        if (this._estaLanzada)
+        if (this.EstaLanzada)
             this.CorregirDireccion();
     }
 
@@ -187,7 +191,7 @@ public class BolaController : MonoBehaviour
         // localPosition es la posición RELATIVA AL PADRE (la pala), no la posición en el mundo.
         this.transform.localPosition = this._posicionInicial;
 
-        this._estaLanzada = false;
+        this.EstaLanzada = false;
     }
 
 
