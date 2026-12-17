@@ -1,6 +1,19 @@
 using TMPro;
 using UnityEngine;
 
+// =====================================================================================
+// TextoPuntos: muestra los puntos en pantalla
+// -------------------------------------------------------------------------------------
+// ¿DÓNDE SE PONE?
+//   En un objeto de texto de la interfaz (UI > Text - TextMeshPro), dentro del Canvas.
+//
+// Este script PREGUNTA al Core en cada frame cuántos puntos hay y reescribe el texto.
+// Es la forma más sencilla, pero repite el trabajo 60 veces por segundo aunque los
+// puntos no hayan cambiado (y cada vez crea un string nuevo que luego hay que limpiar).
+//
+// EJERCICIO: TextoVidas hace lo mismo con un EVENTO, que solo trabaja cuando algo
+// cambia. Crea en el Core un evento OnPuntosCambiados y haz que este script lo use.
+// =====================================================================================
 public class TextoPuntos : MonoBehaviour
 {
     private TextMeshProUGUI _textMeshProUGUI;
@@ -10,9 +23,10 @@ public class TextoPuntos : MonoBehaviour
         this._textMeshProUGUI = GetComponent<TextMeshProUGUI>();
     }
 
-    // Update is called once per frame
+    // Update se ejecuta una vez por cada frame.
     void Update()
     {
+        // $"..." es una cadena interpolada: lo que va entre { } se sustituye por su valor.
         this._textMeshProUGUI.text = $"{CoreSingleton.Instance.Puntos} puntos";
     }
 }
